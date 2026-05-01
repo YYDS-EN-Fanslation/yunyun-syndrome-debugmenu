@@ -51,7 +51,20 @@ namespace YunDebugMenu
         {
             var hud = GetHUD();
             if (hud == null) return false;
-            hud.PlayEventAndReload(path);
+
+            // Some scene types live in subdirectories under anovel/scenario/.
+            // Paths confirmed via AssetStudio container inspection.
+            string resolvedPath;
+            if (path.StartsWith("conspiracy_theory_"))
+                resolvedPath = "conspiracytheory/" + path;
+            else if (path.StartsWith("follower_"))
+                resolvedPath = "follower/" + path;
+            else if (path.StartsWith("qlogos_") || path.StartsWith("ylogos_"))
+                resolvedPath = "qlogos/" + path;
+            else
+                resolvedPath = path;
+
+            hud.PlayEventAndReload(resolvedPath);
             return true;
         }
 
